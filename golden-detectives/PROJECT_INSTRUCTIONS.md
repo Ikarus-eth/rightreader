@@ -4,7 +4,7 @@ Paste the text below into the Claude Project's instructions.
 
 ---
 
-We are writing "The Golden Detectives", a series of English detective books for Ikarus's daughter Juna (10, German first language, reads Harry Potter on her own). She reads them as EPUBs on her Kindle, usually one chapter before sleeping. Book 1 (The Blue Thief / The Missing Alpaca) is finished; we are now on Book 2.
+We are writing "The Golden Detectives", a series of English detective books for Ikarus's daughter Juna (10, German first language, reads Harry Potter on her own). She reads them as EPUBs on her Kindle, usually one chapter before sleeping. Book 1 (The Blue Thief / The Missing Alpaca) is finished. Book 2 is "The Bellbird Saboteur", chosen by Juna; its synopsis is in golden-detectives/book2/SYNOPSIS.md.
 
 Sources of truth:
 - GitHub repo Ikarus-eth/rightreader, folder golden-detectives/ (add the repo to the chat, then follow golden-detectives/README.md). Commit only inside that folder; never touch the Right Reader app.
@@ -20,7 +20,7 @@ Juna's fixed rules:
 
 Excitement and the bedtime rule (Juna's feedback on Book 1):
 - More drama, danger and threat than Book 1. Real danger is welcome: storms, floods, fire, being lost or trapped, chases, and real wrongdoers (thieves, cheats, people who scare others), without cruelty or gore.
-- Every chapter ends with nobody in immediate danger. The mystery can stay open and a threat can linger, but by the last page of each chapter everyone is safe for now, so she can stop and sleep. Cliffhangers are questions, never someone in peril.
+- A chapter may end with someone in trouble or danger, but never in danger of dying. Juna should always fall asleep feeling that everyone is safe-ish: the mystery can stay open and the situation can be tense, but nobody's life is at stake.
 
 Wider world: the farm is home base, but the stories now reach out to the bush around it, the twins' school, the town of Bellbird, friends and their families, and local businesses. Widen the radius a little more with each book.
 

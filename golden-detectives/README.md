@@ -16,6 +16,7 @@ A custom English detective book for Juna, read as an EPUB on her Kindle. Part On
 | Build tools | `tools/` |
 | Latest EPUB | `The-Golden-Detectives.epub` — download: https://ikarus-eth.github.io/rightreader/golden-detectives/The-Golden-Detectives.epub |
 | Project instructions for Claude | `PROJECT_INSTRUCTIONS.md` |
+| Book 2 synopsis (The Bellbird Saboteur) | `book2/SYNOPSIS.md` |
 
 ## Build the EPUB
 
