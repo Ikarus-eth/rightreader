@@ -4,9 +4,18 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT/'art'
 B = ROOT/'build'; IMG = B/'images'; IMG.mkdir(parents=True, exist_ok=True)
-# usage: python3 tools/build_epub.py [path/to/manuscript.md]  (default: manuscript/manuscript.md)
-md = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT/'manuscript'/'manuscript.md').read_text()
-_c = Image.open(ROOT/'cover'/'cover-full-book.png').convert('RGB')
+# usage: python3 tools/build_epub.py [--book 2] [path/to/manuscript.md]
+#   Book 1 (default): manuscript/manuscript.md -> build/The Golden Detectives.epub
+#   Book 2:           book2/manuscript.md      -> build/The Golden Detectives 2.epub
+args = sys.argv[1:]
+BOOK = 1
+if '--book' in args:
+    _i = args.index('--book'); BOOK = int(args[_i + 1]); del args[_i:_i + 2]
+import sys as _s; _s.path.insert(0, str(Path(__file__).resolve().parent))
+import book2
+DEFAULT_MS = ROOT/'manuscript'/'manuscript.md' if BOOK == 1 else ROOT/'book2'/'manuscript.md'
+md = Path(args[0] if args else DEFAULT_MS).read_text()
+_c = Image.open(ROOT/'cover'/('cover-full-book.png' if BOOK == 1 else 'book2-cover.png')).convert('RGB')
 _c.resize((int(_c.width*1600/_c.height), 1600), Image.LANCZOS).save(IMG/'cover.jpg', 'JPEG', quality=90)
 
 # picture id -> (anchor text that ends the paragraph after which it goes, alt text)
@@ -32,6 +41,8 @@ PICS = [
  ('gd-19-show', 'everybody agreed with him.', 'At the Bellbird Show, Marshmallow crosses the bridge while the family cheers.'),
  ('gd-20-blue-sash', 'blue behind it.', 'The bowerbird flies off with the blue champion\'s sash while the twins and dogs watch from the veranda.'),
 ]
+if BOOK == 2:
+    PICS = book2.PICS
 used, missing = [], []
 for pid, anchor, alt in PICS:
     src = ART/f'{pid}.webp'
@@ -46,25 +57,35 @@ for pid, anchor, alt in PICS:
     used.append(pid)
 
 # drop doc title + byline; restructure headings
-md = re.sub(r'\A# The Golden Detectives\n\n.*?\n\n', '', md, flags=re.S)
-md = md.replace("## Who's Who at Wattle Hill Farm", "# Who's Who at Wattle Hill Farm {.whoswho}")
-md = md.replace('## Part One: The Blue Thief', '# Part One {.part}\n\n<p class="parttitle">The Blue Thief</p>')
-md = md.replace('## Part Two: The Missing Alpaca', '# Part Two {.part}\n\n<p class="parttitle">The Missing Alpaca</p>')
-md = re.sub(r'(?m)^\*THE END\*$', '<p class="theend">THE END</p>', md)
+if BOOK == 1:
+    md = re.sub(r'\A# The Golden Detectives\n\n.*?\n\n', '', md, flags=re.S)
+    md = md.replace("## Who's Who at Wattle Hill Farm", "# Who's Who at Wattle Hill Farm {.whoswho}")
+    md = md.replace('## Part One: The Blue Thief', '# Part One {.part}\n\n<p class="parttitle">The Blue Thief</p>')
+    md = md.replace('## Part Two: The Missing Alpaca', '# Part Two {.part}\n\n<p class="parttitle">The Missing Alpaca</p>')
+    md = re.sub(r'(?m)^\*THE END\*$', '<p class="theend">THE END</p>', md)
+else:
+    md, faces2 = book2.structure(md, ART, IMG)
 md = re.sub(r'^### (Chapter \d+): (.+)$', r'# \1 {.chapter}\n\n<p class="chaptitle">\2</p>', md, flags=re.M)
 # scene breaks
 md = re.sub(r'^---$', '<p class="break">&#42;&#160;&#160;&#42;&#160;&#160;&#42;</p>', md, flags=re.M)
 # case notes box
 md = md.replace('> **CASE NOTES**', '> <p class="casehead">CASE NOTES</p>')
 # story words
-import sys as _s; _s.path.insert(0, str(Path(__file__).resolve().parent))
 import storywords, popups
-md, glossary, counts = popups.apply(md)
+if BOOK == 1:
+    md, glossary, counts = popups.apply(md)
+else:
+    md, glossary, counts = popups.apply(md, storywords.TERMS2, book2.gloss())
 print('popup links', sum(counts.values()), 'words', sum(1 for v in counts.values() if v))
-md, faces = storywords.whos_who(md, ART, IMG)
+if BOOK == 1:
+    md, faces = storywords.whos_who(md, ART, IMG)
+else:
+    faces = faces2
 print('faces', len(faces))
 # dedication and ending
 front = '# For Juna {.unlisted .dedication}\n\n<p class="dedication">For Juna,<br/>who wanted a story where nobody dies,<br/>there is not too much blood,<br/>and the dogs are detectives too.</p>\n\n'
+if BOOK == 2:
+    front = book2.DEDICATION
 end = '\n'
 md = front + md + '\n\n' + glossary + end
 (B/'book.md').write_text(md)
@@ -94,6 +115,8 @@ aside.storyword p, .swentry, .swintro { text-indent: 0; margin: 0.5em 0; }
 .theend { text-align: center; text-indent: 0; letter-spacing: 0.3em; margin: 2em 0; }
 .dedication, .tbc { text-align: center; text-indent: 0; font-style: italic; margin-top: 35%; line-height: 1.7; }
 '''
+if BOOK == 2:
+    css += book2.CSS
 (B/'style.css').write_text(css)
 meta = '''---
 title: "The Golden Detectives"
@@ -104,8 +127,10 @@ rights: "Written for Juna. Private family edition."
 description: "A farm detective story set in Australia, starring the twins Simona and Livi and their golden retrievers Nala and Mathilda."
 ---
 '''
+if BOOK == 2:
+    meta = book2.META
 (B/'meta.yaml').write_text(meta)
-out = B/'The Golden Detectives.epub'
+out = B/('The Golden Detectives.epub' if BOOK == 1 else 'The Golden Detectives 2.epub')
 cmd = ['pandoc', str(B/'meta.yaml'), str(B/'book.md'), '-f', 'markdown+smart-implicit_figures', '-t', 'epub3',
        '--css', str(B/'style.css'), '--epub-cover-image', str(IMG/'cover.jpg'), '--split-level=1', '--toc', '--toc-depth=1',
        '--resource-path', str(B), '-o', str(out)]
