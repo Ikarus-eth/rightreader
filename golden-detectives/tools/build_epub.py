@@ -75,7 +75,8 @@ import storywords, popups
 if BOOK == 1:
     md, glossary, counts = popups.apply(md)
 else:
-    md, glossary, counts = popups.apply(md, storywords.TERMS2, book2.gloss())
+    _terms, _limits = storywords.book2_terms()
+    md, glossary, counts = popups.apply(md, _terms, book2.gloss(), _limits)
 print('popup links', sum(counts.values()), 'words', sum(1 for v in counts.values() if v))
 if BOOK == 1:
     md, faces = storywords.whos_who(md, ART, IMG)

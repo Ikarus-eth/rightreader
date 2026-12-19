@@ -22,8 +22,10 @@ def note_html(key, nid, rid, info=None):
     return (f'<aside epub:type="footnote" class="storyword" id="{nid}"><p><a href="#{rid}"><b>{html.escape(h)}</b></a>: '
             f'{html.escape(e)}{g}</p></aside>')
 
-def apply(md, terms=None, gloss=None):
-    """Book 1 by default; pass terms and gloss for another book."""
+def apply(md, terms=None, gloss=None, limits=None):
+    """Book 1 by default; pass terms and gloss for another book.
+    limits: key -> how many appearances get a note (default MAX), e.g. 10 for characters."""
+    limits = limits or {}
     comp, info = (COMP, INFO) if terms is None else prepare(terms, gloss)
     count = collections.Counter()
     parts = re.split(r'(?m)^(?=# Chapter \d+ )', md)
@@ -51,7 +53,7 @@ def apply(md, terms=None, gloss=None):
             cands.sort()
             pos, pieces, last = 0, [], -1
             for st, _, en, k in cands:
-                if st < last or count[k] >= MAX:
+                if st < last or count[k] >= limits.get(k, MAX):
                     continue
                 # never link inside markdown bold markers or an existing tag
                 count[k] += 1

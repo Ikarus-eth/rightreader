@@ -167,3 +167,49 @@ def whos_who2(section, art_dir, img_dir):
             used += pids
         out.append(f'<div class="who">{img}<p class="whotext"><b>{html.escape(name)}</b> {html.escape(rest)}</p></div>')
     return '\n\n'.join(out), used
+
+# Book 2 characters: a pop-up note for each character's first 10 appearances (Juna asked for this
+# on 19 Dec 2026). No spoilers: each note says only what the reader knows from the start.
+CHAR_LIMIT = 10
+CHARS2 = [
+ ('c-simona', r'\bSimona\b', 'Simona', "Simona (11) is Livi's twin and one of the Golden Detectives. She thinks before she speaks, wears one neat braid and writes everything down in her green notebook. Mathilda is her dog."),
+ ('c-livi', r'\bLivi\b', 'Livi', "Livi (11) is Simona's twin and one of the Golden Detectives. She speaks before she thinks, has a messy ponytail and runs faster than anyone in Year 6. Nala is her dog."),
+ ('c-nala', r'\bNala\b', 'Nala', "Livi's golden retriever, with light golden fur and a red bow on her left ear. She has the best nose on the farm and is always hungry."),
+ ('c-mathilda', r'\bMathilda\b', 'Mathilda', "Simona's golden retriever and Nala's sister, with darker red-gold fur and a red bandana. Calm and clever, and a secret collector of socks."),
+ ('c-mama', r'\bMama\b', 'Mama', "Mama (Thea) is the twins' mother. She runs Wattle Hill Farm, keeps bees and counts her nine children at every meal."),
+ ('c-papa', r'\bPapa\b', 'Papa', "Papa (Finn) is the twins' father. He looks after the cattle and the alpacas."),
+ ('c-lena', r'\bLena\b', 'Lena', "Lena (18) is the oldest of the nine children. She has just gone to university in Sydney to study to be a vet."),
+ ('c-sam', r'\bSam\b', 'Sam', "Sam (15) is Siana's twin brother. He can fix anything and tease anybody."),
+ ('c-siana', r'\bSiana\b', 'Siana', "Siana (15) is Sam's twin sister, and the twins' big sister (not Simona!). Her fluffy white alpaca, Marshmallow, won the champion's sash at the Bellbird Show."),
+ ('c-alex', r'\bAlex\b', 'Alex', "Alex (13) knows everything about animals, eats his dinner under the kitchen table and helps Dr Shah at the vet clinic."),
+ ('c-jakob', r'\bJakob\b', 'Jakob', "Jakob (8) is the Golden Detectives' assistant. He never takes off his detective hat."),
+ ('c-paul', r'\bPaul\b', 'Paul', "Paul (5) says strange things that sometimes turn out to be true, and puts his hands up whenever Sergeant shouts “Hands up!”"),
+ ('c-sia', r'\bSia\b', 'Sia', "Sia (3) is the youngest. She repeats the last word anyone says and carries her toy rabbit, Bob."),
+ ('c-hans', r'(?:Uncle )?Hans\b', 'Uncle Hans', "Mama's big brother. He was a police detective in Sydney for 35 years. Now he grows tomatoes in a cottage at the end of the farm road and helps the twins think."),
+ ('c-sergeant', r'\bSergeant\b', 'Sergeant', "Uncle Hans's cockatoo, a big white Australian parrot with a yellow crest. He learned police words from Hans's old police friends and loves to shout “Hands up!”"),
+ ('c-houdini', r'\bHoudini\b', 'Houdini', 'The family goat, named after Harry Houdini, a real magician who could escape from anything. He can open every gate and door on the farm, but he never closes one.'),
+ ('c-marshmallow', r'Marshmallow', 'Marshmallow', "Siana's fluffy white alpaca. She won the champion's sash at the Bellbird Show, hums when she is happy and spits at people she doesn't know."),
+ ('c-bob', r'\bBob\b', 'Bob', "Sia's grey toy rabbit. She takes him everywhere."),
+ ('c-gordon', r'\bGordon(?: Platt)?\b|\bMr Platt\b', 'Gordon Platt', "Owns Platt's Hardware on the main street: big and bald, with a grey beard, a pencil behind his ear and a bag of peppermints. People in Bellbird say: if it's broken, Gordon fixes it. Ruby is his granddaughter."),
+ ('c-ruby', r'\bRuby(?: Platt)?\b', 'Ruby Platt', "Ruby (11) is Gordon's granddaughter and in the twins' class. A quiet girl with two long blond plaits who draws boats."),
+ ('c-rosie', r'\bRosie(?: Dunn)?\b|\bMrs Dunn\b', 'Rosie Dunn', "Owns Dunn's Bakery, the best bakery for a hundred kilometres. Short, round and loud, and she sings opera to her bread."),
+ ('c-mia', r'\bMia\b', 'Mia', "Mia (19) is a young German baker at Dunn's Bakery and Jonas's sister. She says exactly what she thinks and writes things down in a black notebook."),
+ ('c-jonas', r'\bJonas\b', 'Jonas', "Mia's brother, a German backpacker who works on Wattle Hill Farm."),
+ ('c-bree', r'\bBree(?: Carter)?\b', 'Bree Carter', "Owns the Blue Wren Café, across the street from the bakery. She talks very fast. Ollie is her son."),
+ ('c-ollie', r'\bOllie(?: Carter)?\b', 'Ollie Carter', "Ollie (11) is Bree's son and in the twins' class. His hair sticks up at the back, and he does magic tricks, badly."),
+ ('c-shah', r'\bDr (?:Anika )?Shah\b|\bAnika\b', 'Dr Anika Shah', "The vet in Bellbird: clever, tired and sharp. She calls every animal “my friend”."),
+ ('c-reyes', r'\bMr Reyes\b', 'Mr Reyes', "The twins' new teacher: young and tall, with round glasses, loud socks and a ukulele."),
+ ('c-fairweather', r'\bMrs (?:Edna )?Fairweather\b', 'Mrs Fairweather', "Mrs Edna Fairweather runs the post office. She is tiny and very old, with lilac hair, and she watches everything through her binoculars, “for birdwatching”."),
+ ('c-nguyen', r'\b(?:Constable )?(?:Mai )?Nguyen\b', 'Constable Nguyen', "Constable Mai Nguyen is Bellbird's police officer. She gets married at the start of this book."),
+ ('c-briggs', r'\b(?:Senior Constable )?Briggs\b', 'Senior Constable Briggs', "The police officer from Kurrawong who looks after Bellbird while Constable Nguyen is away. Big and slow, with a moustache like a broom, and very fond of bread rolls."),
+ ('c-pemberton', r'\b(?:Mr|Rob) Pemberton\b', 'Mr Pemberton', "Rob Pemberton, Chloe's father. He owns a big farm with white fences on the Bellbird road, and a lot of Bellbird besides."),
+ ('c-chloe', r'\bChloe(?: Pemberton)?\b', 'Chloe Pemberton', "Chloe (15) is Mr Pemberton's daughter and the best young rider in the district. Her white alpaca is called Snowflake."),
+ ('c-snowflake', r'\bSnowflake\b', 'Snowflake', "The Pembertons' beautiful white alpaca. She spat at Livi in the first book."),
+ ('c-bramble', r'\bMr Bramble\b', 'Mr Bramble', "The twins' neighbour, who grows vegetables and gives them names."),
+ ('c-lockwood', r'\b(?:Ms )?(?:Vanessa )?Lockwood\b', 'Ms Lockwood', "Ms Vanessa Lockwood, a smart businesswoman from Sydney in a cream suit. She works for Harvest Mart."),
+]
+_CHAR_TERMS = {'houdini', 'marshmallow', 'uncle-hans', 'sergeant', 'bob', 'snowflake'}  # now notes in CHARS2
+
+def book2_terms():
+    """Story words for Book 2: the characters (10 notes each) and the other story words (5 each)."""
+    return CHARS2 + [t for t in TERMS2 if t[0] not in _CHAR_TERMS], {k: CHAR_LIMIT for k, *_ in CHARS2}
