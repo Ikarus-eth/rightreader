@@ -9,7 +9,7 @@ from gloss import GLOSS, GLOSS2
 PICS = [
  ('b2-01-bower', 'It was soft and shiny and about as long as her hand.', 'At dusk by the creek, Nala pushes her nose into the bower while Livi holds up a gold thread and the bowerbird glares down.'),
  ('b2-02-bread-box', 'threw a pea at Bob the rabbit.', 'At dinner Paul builds a tower of peas. Everybody laughs except Simona, who stares at him.'),
- ('b2-03-houdini-van', 'with an expression of deep and holy joy.', 'Houdini has his head in the bread rolls in the back of the bakery van while Mia, Siana and Livi pull him out and Nala eats a pretzel in the front seat.'),
+ ('b2-03-houdini-van', 'with an expression of deep and holy joy.', 'Houdini has his head in the bread rolls in the back of the bakery van while Mia, Simona and Livi pull him out, Siana keeps well back and Nala eats a pretzel in the front seat.'),
  ('b2-04-lost-property', 'because they could see Siana’s face.', "In the bakery's back room Siana hugs the blue sash while Rosie laughs so hard that the flour flies."),
  ('b2-05-rolls', 'which Papa discovered only by sitting on it.', 'The farm kitchen full of bread rolls: Simona with the timer, Livi with a hot tray, and Papa jumping up from the rolls on his chair.'),
  ('b2-06-wedding-sock', 'the finest sock collection in New South Wales.', "At Constable Nguyen's garden wedding, Mathilda sneaks off with a grey sock while Simona tries not to laugh."),
