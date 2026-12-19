@@ -278,7 +278,7 @@ The empty bread crate stood on the old milk-can stand beside them, exactly where
 
 At six o’clock exactly, headlights came over the hill.
 
-The van from Dunn’s Bakery was small and white and very old, with a picture of a smiling loaf of bread painted on the side. Someone had given the loaf a moustache with a black marker, and someone else had tried to scrub it off and given up halfway. The van rattled to a stop in front of the gate, and a young woman jumped out.
+The van from Dunn’s Bakery was small and white and very old, with a picture of a smiling loaf of bread painted on the side. Someone had given the loaf a moustache with a black marker, and someone else had tried to scrub it off and given up halfway. The van rattled to a stop in front of the gate. A young woman jumped out, left her door wide open, and swung open the back doors to get out the farm’s bread.
 
 It was Mia. The twins knew her from the summer: she was the sister of Jonas, the German backpacker who worked on the farm, and she had arrived from Germany on the night bus with a loaf of real German bread under her arm. Now she had a job at Dunn’s Bakery, a room in the flat above it, and flour on her eyebrows.
 
@@ -292,9 +292,9 @@ Mia looked at her watch. “You have two minutes. I have a wedding.”
 
 But it turned out that they did not have two minutes, because while Mia was looking at her watch, Houdini the goat had come strolling down the drive. Houdini could open any gate, door, latch or lid on the farm, and he never closed any of them. He took one look at the open back of the bakery van, hopped up into it as neatly as a cat, and buried his whole head in a paper bag of bread rolls.
 
-“NEIN!” shouted Mia. “Raus! Out! Those are for the post office!”
+“NEIN!” shouted Mia. “Raus! Out! Those are your family’s rolls!”
 
-It took Siana, Livi and Mia together to drag him out by the collar. By then he had eaten four rolls and the paper bag. While everyone was busy with the goat, Nala quietly climbed into the front of the van, found a salty pretzel on the passenger seat and ate it in two bites, with an expression of deep and holy joy.
+It took Siana, Livi and Mia together to drag him out by the collar. By then he had eaten four rolls and the paper bag. While everyone was busy with the goat, Nala quietly climbed in through the open driver’s door, found a salty pretzel on the passenger seat and ate it in two bites, with an expression of deep and holy joy.
 
 “So ein Mist,” muttered Mia, looking at the crumbs, and the twins did not need a translation for that.
 
