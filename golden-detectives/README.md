@@ -42,10 +42,18 @@ Book 2: export the Book 2 manuscript doc as Markdown to `book2/manuscript.md`, t
 
 The Book 1 manuscript is expected in the doc's Markdown export format: `## Part ...` headings, `### Chapter N: Title` headings, `---` scene breaks, `> **CASE NOTES**` blockquotes, and `*THE END*`.
 
+## Writing checks (from Book 3 on)
+
+Juna caught two mistakes in Book 2 that the author missed on rereading: an object with no sensible owner (the rolls in the chapter 2 bread van) and two characters swapped (Simona and Siana pulling Houdini). Run these checks on every chapter after it is written or revised, and again before its pictures are queued.
+
+1. Scene ledger. For each scene, write down who is there, where each person is, what each one holds, who owns every object that matters, and the state of things (doors open or shut, lights, wet or dry, time of day). Check every action and line of dialogue against the ledger and against the character's traits in the outline. Keep the ledgers in the book's outline doc, and write the picture prompts from them.
+2. Cold read. A fresh Claude agent that has not seen the drafting reads the chapter with only the character list and summaries of the earlier chapters, never the solution, so it reads the way Juna does. It lists every point where a reader would ask "why?" or "who?", every action given to a person who is not there or would not do it, and every object that appears without explanation. Fix each point, or note in the outline doc why it stands.
+3. Names. New characters get names that look different at a glance from the twins and the recurring family (different first letter and length). Where look-alike names already exist (Simona and Siana), do not give them similar actions in the same sentence, and add a tag such as "Siana, their big sister" when both are in a scene.
+
 ## Tools
 
 - `tools/build_epub.py` — turns the manuscript into the EPUB: chapter and part pages, pictures (list `PICS`: picture id, the text that ends the paragraph it follows, alt text), Who's Who faces, Case Notes boxes, cover, metadata (en-GB).
-- `tools/popups.py` — pop-up word notes. Each listed word links to a note for its first 5 appearances in the whole book. One note per word per chapter, a "Words in this chapter" list at the end of each chapter, and a Word List with German at the back.
+- `tools/popups.py` — pop-up word notes. Each listed word links to a note for its first 5 appearances in the whole book; characters (Book 2 `storywords.CHARS2`) get 10, as Juna asked. One note per word per chapter, a "Words in this chapter" list at the end of each chapter, and a Word List with German at the back.
 - `tools/gloss.py` — the difficult-word list: key, regex for its forms, headword, explanation in the story's context, German word. Add new words here. `GLOSS` is used by both books; `GLOSS2` holds the words and idioms that are new in Book 2 and is used only by the Book 2 build.
 - `tools/book2.py` — Book 2 pictures (`PICS`), layout of the doc export, dedication, style and metadata.
 - `tools/storywords.py` — the story's own names and places (Wattle Hill Farm, Houdini, Sergeant…) and the Who's Who page with round faces.

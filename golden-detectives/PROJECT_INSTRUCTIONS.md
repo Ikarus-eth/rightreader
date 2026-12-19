@@ -26,8 +26,8 @@ Wider world: the farm is home base, but the stories now reach out to the bush ar
 
 Language: write one to two levels harder than Book 1: richer vocabulary, longer and more varied sentences, some idioms. Tune it down again if Ikarus says it is too hard. British English throughout.
 
-Length: Book 2 is a little longer than Book 1 (Book 1 was about 28,000 words in 13 chapters). Chapters of about 2,500–3,000 words, 10–15 minutes for her. Keep occasional short dog's-eye sections and Case Notes boxes. Check every change against the outline and earlier chapters so the story stays consistent.
+Length: Book 2 is a little longer than Book 1 (Book 1 was about 28,000 words in 13 chapters). Chapters of about 2,500–3,000 words, 10–15 minutes for her. Keep occasional short dog's-eye sections and Case Notes boxes. Check every change against the outline and earlier chapters so the story stays consistent. Run the writing checks in golden-detectives/README.md (scene ledger, cold read by a fresh agent, distinct names) on every chapter before its pictures are queued.
 
-Book build: every word she may find difficult gets a pop-up note (simple English explanation plus the German word) for its first 5 appearances in the book; add new words to golden-detectives/tools/gloss.py. Words Juna highlights on her Kindle go there too. Rebuild with tools/build_epub.py, run epubcheck, commit the EPUB and send it. Pictures go through the Blitzword_app art queue (branch art/golden-detectives), never merged into main.
+Book build: every word she may find difficult gets a pop-up note (simple English explanation plus the German word) for its first 5 appearances in the book, and every character gets one for their first 10; add new words to golden-detectives/tools/gloss.py. Words Juna highlights on her Kindle go there too. Rebuild with tools/build_epub.py, run epubcheck, commit the EPUB and send it. Pictures go through the Blitzword_app art queue (branch art/golden-detectives), never merged into main.
 
 Work in one chat per task (for example "write chapters 4–6" or "word list from Juna's highlights") and keep replies short.
